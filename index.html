@@ -3,85 +3,86 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Pink Thorn | Digital ARK Vault</title>
+  <title>The Pink Thorn | pinkthorn.co</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-bar">
-      <a href="index.html" class="brand-logo">
-        <span class="brand-dot"></span>
-        The Pink Thorn
+      <a href="index.html" class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ff4da6" stroke-width="1.8">
+          <path d="M12 2L19 12L12 22L5 12L12 2Z" />
+          <circle cx="12" cy="12" r="2.5" fill="#ff2a85" stroke="none" />
+        </svg>
+        <span>The Pink Thorn</span>
       </a>
       <nav class="desktop-nav">
-        <a href="index.html" class="nav-link active">Home</a>
-        <a href="catalog.html" class="nav-link">Dinos &amp; BPs</a>
-        <a href="policy.html" class="nav-link">Digital Rules</a>
-        <a href="contact.html" class="nav-link">Trade / Contact</a>
+        <a href="dinos-bps.html" class="nav-link">Dinos &amp; BPs</a>
+        <a href="digital-rules.html" class="nav-link">Digital Rules</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="connect.html" class="nav-link">Connect</a>
       </nav>
-      <button class="mobile-menu-btn" id="menuToggle" aria-label="Toggle menu">Menu ☰</button>
+      <a href="connect.html" class="domain-pill">
+        <span class="domain-dot"></span>
+        pinkthorn.co
+      </a>
+      <button class="mobile-toggle" id="menuBtn" type="button">MENU</button>
     </div>
-    <nav class="mobile-drawer" id="mobileDrawer">
+    <nav class="mobile-drawer" id="drawer">
       <a href="index.html" class="nav-link active">Home</a>
-      <a href="catalog.html" class="nav-link">Dinos &amp; BPs</a>
-      <a href="policy.html" class="nav-link">Digital Rules</a>
-      <a href="contact.html" class="nav-link">Trade / Contact</a>
+      <a href="dinos-bps.html" class="nav-link">Dinos &amp; BPs</a>
+      <a href="digital-rules.html" class="nav-link">Digital Rules</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="connect.html" class="nav-link">Connect</a>
     </nav>
   </header>
 
-  <main class="container page-section">
-    <section class="section-header">
-      <span class="pill-badge">100% Digital Only • Digital Currency Only</span>
-      <h1 class="section-title">Mutated Lines, Max Wilds &amp; High-Tier Blueprints.</h1>
-      <p class="section-subtitle">
-        Official digital trading post for <strong>pinkthorn.co</strong>. Zero physical products, zero shipping—strictly in-game digital creatures, stat lines, and BPs settled in digital currency.
-      </p>
-      <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:24px;">
-        <a href="catalog.html" class="btn btn-primary">Browse Dinos &amp; BPs</a>
-        <a href="policy.html" class="btn btn-outline">Read Digital Policy</a>
-      </div>
-    </section>
+  <main class="hero-wrap">
+    <div class="emblem-box" aria-hidden="true">
+      <svg viewBox="0 0 36 36" fill="none" stroke="#ff4da6" stroke-width="1.8">
+        <path d="M18 4L29 18L18 32L7 18L18 4Z" />
+        <path d="M18 11L23 18L18 25L13 18L18 11Z" stroke="#f472b6" />
+        <circle cx="18" cy="18" r="2.2" fill="#ff2a85" stroke="none" />
+      </svg>
+    </div>
 
-    <section style="margin-top:48px;">
-      <h2 style="font-size:1.3rem; margin-bottom:18px; color:var(--pink-rose);">Quick Navigation</h2>
-      <div class="card-grid">
-        <a href="catalog.html" class="card">
-          <div>
-            <div class="tag-row"><span class="tag">Catalog</span><span class="tag">Digital</span></div>
-            <h3>Dinos, Lines &amp; BPs</h3>
-            <p>Filter mutated creature lines, max-level wilds, traits, and saddle or gear blueprints.</p>
-          </div>
-          <div class="card-footer"><span>Open Vault →</span><span>catalog.html</span></div>
-        </a>
+    <div class="meta-pills">
+      <span class="meta-pill">PINKTHORN.CO • DIGITAL ROSTER</span>
+      <span class="meta-pill">100% DIGITAL GOODS • DIGITAL CURRENCY ONLY</span>
+    </div>
 
-        <a href="policy.html" class="card">
-          <div>
-            <div class="tag-row"><span class="tag">Rules</span><span class="tag">No Shipping</span></div>
-            <h3>Digital-Only &amp; Currency</h3>
-            <p>Clear guidelines confirming zero physical items and accepted digital currency rates.</p>
-          </div>
-          <div class="card-footer"><span>View Rules →</span><span>policy.html</span></div>
-        </a>
+    <h1 class="hero-title">The Pink Thorn</h1>
 
-        <a href="contact.html" class="card">
-          <div>
-            <div class="tag-row"><span class="tag">Orders</span><span class="tag">Direct</span></div>
-            <h3>Request a Digital Trade</h3>
-            <p>Generate a ready-to-paste trade note for your dino or BP request and connect directly.</p>
-          </div>
-          <div class="card-footer"><span>Start Request →</span><span>contact.html</span></div>
-        </a>
-      </div>
-    </section>
+    <p class="hero-sub">
+      Digital dinos, creature lines, stat/trait lines, max-level wilds, &amp; blueprints (BPs)—delivered digitally and settled exclusively with digital currency.
+    </p>
+
+    <div class="zero-physical-box">
+      <strong>ZERO PHYSICAL ITEMS:</strong> We do NOT sell physical products, merch, prints, or tangible goods. No physical shipping, no boxes, no mailers—digital items &amp; digital currency only.
+    </div>
+
+    <div class="cta-row">
+      <a href="dinos-bps.html" class="btn-pink">Browse Dinos &amp; BPs</a>
+      <a href="digital-rules.html" class="btn-dark">Digital Currency Rules</a>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">The Pink Thorn • pinkthorn.co • Strictly Digital Goods &amp; Digital Currency Only</div>
-  </footer>
+  <div class="bottom-ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>PINKTHORN.CO</span><span class="ticker-plus">+</span>
+      <span>THE PINK THORN</span><span class="ticker-plus">+</span>
+      <span>DIGITAL DINOS &amp; LINES</span><span class="ticker-plus">+</span>
+      <span>BLUEPRINTS (BPS)</span><span class="ticker-plus">+</span>
+      <span>PINKTHORN.CO</span><span class="ticker-plus">+</span>
+      <span>THE PINK THORN</span><span class="ticker-plus">+</span>
+      <span>DIGITAL DINOS &amp; LINES</span><span class="ticker-plus">+</span>
+      <span>BLUEPRINTS (BPS)</span><span class="ticker-plus">+</span>
+    </div>
+  </div>
 
   <script>
-    document.getElementById('menuToggle').addEventListener('click', () => {
-      document.getElementById('mobileDrawer').classList.toggle('open');
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('drawer').classList.toggle('open');
     });
   </script>
 </body>
