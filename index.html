@@ -1,38 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- =====================================================================
+       GITHUB PAGES DEPLOYMENT NOTES (pinkthorn.co)
+       1. Upload this single file as `index.html` to the root of your GitHub repo.
+       2. Enable GitHub Pages under Settings -> Pages (Deploy from a branch).
+       3. Add your custom domain `pinkthorn.co` in Settings -> Pages -> Custom domain.
+       4. Keep your DNS A / CNAME records pointed to GitHub Pages and enable HTTPS.
+       ===================================================================== -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Pink Thorn — Official Digital Atelier | pinkthorn.co</title>
-  <meta name="description" content="The Pink Thorn — Curated digital goods, custom creations, & dark boutique drops. Official site at pinkthorn.co." />
+  <title>The Pink Thorn — Digital-Only Atelier &amp; Digital Currency | pinkthorn.co</title>
+  <meta name="description" content="The Pink Thorn (pinkthorn.co) — 100% digital items and digital currency only. No physical items, no shipping, no physical inventory." />
 
   <!-- Google Fonts: Cinzel Decorative, Playfair Display, Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================================
-       1. DESIGN TOKENS & COLOR PALETTE (:root)
-       Strictly Void Black, Charcoal, Neon Pink & Mauve (Zero Blue or Green)
+       1. DESIGN TOKENS (:root)
+       Void Black (#070609), Dark Plum/Charcoal Surfaces, Neon/Pastel Pink
+       (#ff3ea5 / #ff77c2 / #f26dab), and Soft Rose/Mauve Text.
+       Zero Tailwind CSS. Zero green or blue colors anywhere.
     ========================================================================= */
     :root {
-      --bg-void: #070608;
-      --bg-card: #0f0d12;
-      --bg-card-elevated: #16121b;
-      --border-muted: #26202d;
-      --border-pink: rgba(255, 42, 133, 0.35);
-      --border-pink-strong: rgba(255, 42, 133, 0.85);
+      --bg-void: #070609;
+      --bg-surface: #0e0b12;
+      --bg-card: #130f18;
+      --bg-card-elevated: #1b1522;
+      --border-subtle: #2b2236;
+      --border-pink: rgba(255, 62, 165, 0.38);
+      --border-pink-strong: rgba(255, 119, 194, 0.88);
 
-      --text-primary: #f7edf2;
-      --text-secondary: #a3929c;
-      --text-rose: #ff85b8;
-      --text-mauve: #d0799b;
+      --text-primary: #fff5fa;
+      --text-secondary: #b89fb0;
+      --text-rose: #ff77c2;
+      --text-mauve: #f26dab;
 
-      --pink-neon: #ff2a85;
+      --pink-neon: #ff3ea5;
+      --pink-pastel: #ff77c2;
       --pink-soft: #f26dab;
-      --pink-glow: rgba(255, 42, 133, 0.35);
-      --pink-glow-strong: rgba(255, 42, 133, 0.6);
+      --pink-glow: rgba(255, 62, 165, 0.34);
+      --pink-glow-strong: rgba(255, 62, 165, 0.62);
 
       --font-display: 'Cinzel Decorative', 'Playfair Display', serif;
       --font-serif: 'Playfair Display', serif;
@@ -44,12 +55,12 @@
       --radius-lg: 24px;
       --radius-pill: 9999px;
 
-      --transition-smooth: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-smooth: 0.26s cubic-bezier(0.22, 1, 0.36, 1);
       --container-max: 1140px;
     }
 
     /* =========================================================================
-       2. RESET, BASE & CUSTOM SCROLLBAR
+       2. RESET & BASE STYLES
     ========================================================================= */
     *,
     *::before,
@@ -71,12 +82,12 @@
     body {
       background-color: var(--bg-void);
       color: var(--text-primary);
-      overflow-x: hidden;
       min-height: 100vh;
+      overflow-x: hidden;
       position: relative;
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(255, 42, 133, 0.08) 0%, transparent 42%),
-        radial-gradient(circle at 85% 65%, rgba(208, 121, 155, 0.06) 0%, transparent 45%);
+        radial-gradient(circle at 18% 8%, rgba(255, 62, 165, 0.11) 0%, transparent 42%),
+        radial-gradient(circle at 84% 62%, rgba(242, 109, 171, 0.08) 0%, transparent 46%);
     }
 
     ::selection {
@@ -119,18 +130,18 @@
       border: none;
     }
 
-    /* Subtle Velvet Grain & Apothecary Grid Atmosphere */
+    /* Subtle Geometric Thorn Grid */
     .atmosphere-grid {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       background-image:
-        linear-gradient(to right, rgba(255, 42, 133, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 42, 133, 0.03) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 62, 165, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 62, 165, 0.035) 1px, transparent 1px);
       background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
-      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+      mask-image: radial-gradient(ellipse at center, #000 35%, transparent 86%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 35%, transparent 86%);
     }
 
     .container {
@@ -143,16 +154,16 @@
     }
 
     /* =========================================================================
-       3. STICKY GLASSMORPHIC NAVIGATION
+       3. STICKY NAVIGATION
     ========================================================================= */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(7, 6, 8, 0.82);
+      background: rgba(7, 6, 9, 0.86);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-muted);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .nav-inner {
@@ -167,11 +178,6 @@
       display: inline-flex;
       align-items: center;
       gap: 0.75rem;
-      transition: opacity var(--transition-smooth);
-    }
-
-    .brand-link:hover {
-      opacity: 0.92;
     }
 
     .brand-icon-box {
@@ -184,7 +190,7 @@
       align-items: center;
       justify-content: center;
       color: var(--pink-neon);
-      box-shadow: 0 0 16px rgba(255, 42, 133, 0.18);
+      box-shadow: 0 0 16px rgba(255, 62, 165, 0.2);
       transition: all var(--transition-smooth);
     }
 
@@ -195,7 +201,7 @@
 
     .brand-wordmark {
       font-family: var(--font-display);
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       color: var(--text-primary);
@@ -204,14 +210,14 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 2rem;
+      gap: 1.85rem;
     }
 
     .nav-links a {
       font-size: 0.9rem;
       font-weight: 500;
       color: var(--text-secondary);
-      padding: 0.4rem 0;
+      padding: 0.35rem 0;
       position: relative;
       transition: color var(--transition-smooth);
     }
@@ -235,11 +241,17 @@
       width: 100%;
     }
 
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
     .domain-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.4rem 0.9rem;
+      padding: 0.42rem 0.92rem;
       border-radius: var(--radius-pill);
       background: var(--bg-card);
       border: 1px solid var(--border-pink);
@@ -266,7 +278,7 @@
 
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.65; }
+      50% { transform: scale(1.38); opacity: 0.65; }
     }
 
     .mobile-toggle {
@@ -275,7 +287,7 @@
       height: 42px;
       border-radius: 12px;
       background: var(--bg-card);
-      border: 1px solid var(--border-muted);
+      border: 1px solid var(--border-subtle);
       color: var(--text-primary);
       align-items: center;
       justify-content: center;
@@ -287,7 +299,7 @@
       gap: 0.5rem;
       padding: 1rem 1.25rem 1.25rem;
       background: var(--bg-card);
-      border-bottom: 1px solid var(--border-muted);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .mobile-drawer.open {
@@ -300,7 +312,7 @@
       color: var(--text-primary);
       font-size: 0.95rem;
       font-weight: 500;
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(255, 62, 165, 0.04);
       border: 1px solid transparent;
     }
 
@@ -314,20 +326,20 @@
     ========================================================================= */
     .hero-section {
       position: relative;
-      padding: 5.5rem 0 4.5rem;
+      padding: 5.25rem 0 4.25rem;
       text-align: center;
       overflow: hidden;
     }
 
     .hero-radial-glow {
       position: absolute;
-      top: 12%;
+      top: 10%;
       left: 50%;
       transform: translateX(-50%);
-      width: min(560px, 90vw);
+      width: min(580px, 92vw);
       height: 360px;
-      background: radial-gradient(circle, rgba(255, 42, 133, 0.16) 0%, rgba(242, 109, 171, 0.05) 45%, transparent 72%);
-      filter: blur(40px);
+      background: radial-gradient(circle, rgba(255, 62, 165, 0.18) 0%, rgba(255, 119, 194, 0.06) 46%, transparent 74%);
+      filter: blur(42px);
       pointer-events: none;
       z-index: 0;
     }
@@ -339,10 +351,10 @@
       width: 92px;
       height: 92px;
       border-radius: 26px;
-      background: linear-gradient(145deg, var(--bg-card-elevated), var(--bg-card));
+      background: linear-gradient(150deg, var(--bg-card-elevated), var(--bg-card));
       border: 1px solid var(--border-pink);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75), 0 0 28px rgba(255, 42, 133, 0.22);
-      margin-bottom: 1.75rem;
+      box-shadow: 0 12px 36px rgba(7, 6, 9, 0.8), 0 0 28px rgba(255, 62, 165, 0.24);
+      margin-bottom: 1.5rem;
       animation: floatEmblem 5.5s ease-in-out infinite;
     }
 
@@ -351,38 +363,81 @@
       50% { transform: translateY(-7px); }
     }
 
+    .hero-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 1.35rem;
+    }
+
     .hero-status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
-      padding: 0.45rem 1.05rem;
+      gap: 0.5rem;
+      padding: 0.42rem 1rem;
       border-radius: var(--radius-pill);
       background: var(--bg-card);
-      border: 1px solid var(--border-muted);
+      border: 1px solid var(--border-subtle);
       font-family: var(--font-mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.12em;
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       color: var(--text-rose);
-      margin-bottom: 1.5rem;
+    }
+
+    .hero-digital-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 1.05rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 62, 165, 0.14);
+      border: 1px solid var(--pink-neon);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      box-shadow: 0 0 16px rgba(255, 62, 165, 0.25);
     }
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.5rem, 6.5vw, 4.75rem);
+      font-size: clamp(2.45rem, 6.4vw, 4.65rem);
       font-weight: 900;
       line-height: 1.08;
       letter-spacing: 0.03em;
       color: var(--text-primary);
-      text-shadow: 0 0 28px rgba(255, 42, 133, 0.32);
-      margin-bottom: 1.25rem;
+      text-shadow: 0 0 28px rgba(255, 62, 165, 0.34);
+      margin-bottom: 1.15rem;
     }
 
     .hero-tagline {
-      max-width: 600px;
-      margin: 0 auto 2.25rem;
-      font-size: clamp(1.02rem, 2vw, 1.2rem);
+      max-width: 640px;
+      margin: 0 auto 1rem;
+      font-size: clamp(1.02rem, 2vw, 1.18rem);
       color: var(--text-secondary);
       line-height: 1.7;
+    }
+
+    .hero-no-physical-banner {
+      max-width: 680px;
+      margin: 0 auto 2.15rem;
+      padding: 0.85rem 1.25rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(90deg, rgba(255, 62, 165, 0.12), rgba(255, 119, 194, 0.06), rgba(255, 62, 165, 0.12));
+      border: 1px solid var(--border-pink-strong);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .hero-no-physical-banner strong {
+      color: var(--pink-pastel);
     }
 
     .hero-actions {
@@ -398,10 +453,10 @@
       align-items: center;
       justify-content: center;
       gap: 0.55rem;
-      padding: 0.9rem 1.85rem;
+      padding: 0.9rem 1.8rem;
       border-radius: var(--radius-md);
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       transition: all var(--transition-smooth);
     }
 
@@ -412,7 +467,7 @@
     }
 
     .btn-primary:hover {
-      background: var(--text-rose);
+      background: var(--pink-pastel);
       box-shadow: 0 0 34px var(--pink-glow-strong);
       transform: translateY(-2px);
     }
@@ -429,11 +484,11 @@
       transform: translateY(-2px);
     }
 
-    /* Subtle Boutique Ticker Divider */
+    /* Marquee Ticker */
     .marquee-strip {
-      border-top: 1px solid var(--border-muted);
-      border-bottom: 1px solid var(--border-muted);
-      background: rgba(15, 13, 18, 0.75);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(19, 15, 24, 0.85);
       padding: 0.75rem 0;
       overflow: hidden;
       white-space: nowrap;
@@ -443,17 +498,17 @@
 
     .marquee-track {
       display: inline-flex;
-      gap: 2.5rem;
+      gap: 2.25rem;
       font-family: var(--font-mono);
-      font-size: 0.76rem;
-      letter-spacing: 0.14em;
+      font-size: 0.75rem;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       color: var(--text-secondary);
-      animation: marqueeScroll 28s linear infinite;
+      animation: marqueeScroll 30s linear infinite;
     }
 
     .marquee-track span.accent {
-      color: var(--pink-soft);
+      color: var(--pink-pastel);
     }
 
     @keyframes marqueeScroll {
@@ -462,16 +517,16 @@
     }
 
     /* =========================================================================
-       5. SECTION HEADERS & SHARED UTILITIES
+       5. SECTION HEADERS
     ========================================================================= */
     .section-block {
-      padding: 5rem 0;
+      padding: 4.75rem 0;
     }
 
     .section-eyebrow {
       display: inline-block;
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--pink-neon);
@@ -480,19 +535,26 @@
 
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(1.85rem, 3.8vw, 2.65rem);
+      font-size: clamp(1.8rem, 3.8vw, 2.55rem);
       font-weight: 700;
       color: var(--text-primary);
       line-height: 1.2;
     }
 
+    .section-lead {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 640px;
+      margin-top: 0.65rem;
+    }
+
     /* =========================================================================
-       6. THE VAULT (CATALOG / SHOWCASE + FILTER + SEARCH)
+       6. THE VAULT (DIGITAL CATALOG + FILTER TABS + SEARCH)
     ========================================================================= */
     .vault-header {
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
+      gap: 1.4rem;
       margin-bottom: 2.25rem;
     }
 
@@ -511,10 +573,10 @@
     }
 
     .filter-tab {
-      padding: 0.55rem 1.1rem;
+      padding: 0.55rem 1.12rem;
       border-radius: var(--radius-pill);
       background: var(--bg-card);
-      border: 1px solid var(--border-muted);
+      border: 1px solid var(--border-subtle);
       font-family: var(--font-mono);
       font-size: 0.8rem;
       color: var(--text-secondary);
@@ -530,14 +592,14 @@
       background: var(--pink-neon);
       border-color: var(--pink-neon);
       color: var(--bg-void);
-      font-weight: 600;
+      font-weight: 700;
       box-shadow: 0 0 18px var(--pink-glow);
     }
 
     .search-box {
       position: relative;
       min-width: 250px;
-      flex: 0 1 300px;
+      flex: 0 1 310px;
     }
 
     .search-box svg {
@@ -556,7 +618,7 @@
       padding: 0.62rem 1rem 0.62rem 2.5rem;
       border-radius: var(--radius-pill);
       background: var(--bg-card);
-      border: 1px solid var(--border-muted);
+      border: 1px solid var(--border-subtle);
       font-size: 0.88rem;
       color: var(--text-primary);
       outline: none;
@@ -569,10 +631,9 @@
 
     .search-input:focus {
       border-color: var(--pink-neon);
-      box-shadow: 0 0 16px rgba(255, 42, 133, 0.2);
+      box-shadow: 0 0 16px rgba(255, 62, 165, 0.22);
     }
 
-    /* Responsive Collector Cards CSS Grid */
     .vault-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
@@ -581,22 +642,21 @@
 
     .collector-card {
       background: linear-gradient(165deg, var(--bg-card-elevated) 0%, var(--bg-card) 100%);
-      border: 1px solid var(--border-muted);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       padding: 1.65rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.25rem;
+      gap: 1.2rem;
       cursor: pointer;
-      position: relative;
       transition: transform var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
     }
 
     .collector-card:hover {
       transform: translateY(-4px);
       border-color: var(--border-pink-strong);
-      box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.85), 0 0 24px rgba(255, 42, 133, 0.22);
+      box-shadow: 0 16px 36px -8px rgba(7, 6, 9, 0.9), 0 0 24px rgba(255, 62, 165, 0.24);
     }
 
     .card-top-meta {
@@ -604,6 +664,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
     .card-category {
@@ -615,18 +676,18 @@
     }
 
     .status-badge {
-      padding: 0.25rem 0.7rem;
+      padding: 0.24rem 0.7rem;
       border-radius: var(--radius-pill);
       font-family: var(--font-mono);
       font-size: 0.7rem;
       font-weight: 500;
       border: 1px solid var(--border-pink);
-      background: rgba(255, 42, 133, 0.1);
+      background: rgba(255, 62, 165, 0.12);
       color: var(--text-rose);
     }
 
     .status-badge.status-archive {
-      border-color: var(--border-muted);
+      border-color: var(--border-subtle);
       background: rgba(255, 255, 255, 0.03);
       color: var(--text-secondary);
     }
@@ -636,7 +697,7 @@
       height: 54px;
       border-radius: 14px;
       background: var(--bg-void);
-      border: 1px solid var(--border-muted);
+      border: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -651,7 +712,7 @@
 
     .card-title {
       font-family: var(--font-serif);
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 700;
       color: var(--text-primary);
       margin-bottom: 0.45rem;
@@ -666,11 +727,28 @@
       font-size: 0.92rem;
       color: var(--text-secondary);
       line-height: 1.6;
+      margin-bottom: 0.85rem;
+    }
+
+    .card-tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .card-mini-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-void);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-rose);
     }
 
     .card-footer {
       padding-top: 1rem;
-      border-top: 1px solid var(--border-muted);
+      border-top: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -679,7 +757,7 @@
 
     .card-tier {
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--text-primary);
     }
@@ -710,7 +788,69 @@
     }
 
     /* =========================================================================
-       7. THE ETHOS / ABOUT SPLIT BENTO SECTION
+       7. DIGITAL-ONLY & DIGITAL CURRENCY POLICY CARDS
+    ========================================================================= */
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+      margin-top: 2rem;
+    }
+
+    .policy-card {
+      background: linear-gradient(170deg, var(--bg-card-elevated) 0%, var(--bg-card) 100%);
+      border: 1px solid var(--border-pink);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      transition: border-color var(--transition-smooth), transform var(--transition-smooth);
+    }
+
+    .policy-card:hover {
+      border-color: var(--pink-neon);
+      transform: translateY(-3px);
+    }
+
+    .policy-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-void);
+      border: 1px solid var(--border-pink);
+      color: var(--pink-neon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .policy-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      color: var(--text-primary);
+    }
+
+    .policy-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .policy-pill {
+      align-self: flex-start;
+      margin-top: auto;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 62, 165, 0.14);
+      border: 1px solid var(--border-pink);
+      color: var(--text-rose);
+    }
+
+    /* =========================================================================
+       8. THE ETHOS / ABOUT SPLIT BENTO SECTION
     ========================================================================= */
     .bento-grid {
       display: grid;
@@ -721,9 +861,9 @@
 
     .bento-main {
       background: var(--bg-card);
-      border: 1px solid var(--border-muted);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 2.5rem;
+      padding: 2.35rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -737,9 +877,9 @@
       position: absolute;
       top: -60px;
       right: -60px;
-      width: 200px;
-      height: 200px;
-      background: radial-gradient(circle, rgba(255, 42, 133, 0.14), transparent 70%);
+      width: 210px;
+      height: 210px;
+      background: radial-gradient(circle, rgba(255, 62, 165, 0.15), transparent 70%);
       pointer-events: none;
     }
 
@@ -763,9 +903,9 @@
     .spec-card {
       flex: 1;
       background: var(--bg-card);
-      border: 1px solid var(--border-muted);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 1.35rem 1.5rem;
+      padding: 1.3rem 1.45rem;
       display: flex;
       align-items: flex-start;
       gap: 1rem;
@@ -781,7 +921,7 @@
       height: 40px;
       flex-shrink: 0;
       border-radius: 12px;
-      background: rgba(255, 42, 133, 0.1);
+      background: rgba(255, 62, 165, 0.12);
       border: 1px solid var(--border-pink);
       color: var(--pink-neon);
       display: flex;
@@ -790,7 +930,7 @@
     }
 
     .spec-card h3 {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--text-primary);
       margin-bottom: 0.25rem;
@@ -803,7 +943,7 @@
     }
 
     /* =========================================================================
-       8. CONNECT & SOCIALS SECTION
+       9. CONNECT & SOCIALS SECTION
     ========================================================================= */
     .connect-wrap {
       max-width: 780px;
@@ -813,8 +953,8 @@
 
     .connect-subtitle {
       color: var(--text-secondary);
-      margin: 0.75rem auto 2.25rem;
-      max-width: 520px;
+      margin: 0.75rem auto 2.15rem;
+      max-width: 540px;
     }
 
     .connect-grid {
@@ -826,7 +966,7 @@
 
     .connect-card {
       background: var(--bg-card);
-      border: 1px solid var(--border-muted);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 1.25rem 1.4rem;
       display: flex;
@@ -839,7 +979,7 @@
     .connect-card:hover {
       border-color: var(--pink-neon);
       background: var(--bg-card-elevated);
-      box-shadow: 0 0 22px rgba(255, 42, 133, 0.18);
+      box-shadow: 0 0 22px rgba(255, 62, 165, 0.2);
       transform: translateY(-2px);
     }
 
@@ -880,17 +1020,17 @@
       padding: 0.3rem 0.65rem;
       border-radius: 8px;
       background: var(--bg-void);
-      border: 1px solid var(--border-muted);
+      border: 1px solid var(--border-subtle);
       color: var(--text-rose);
       flex-shrink: 0;
     }
 
     /* =========================================================================
-       9. MINIMAL FOOTER
+       10. MINIMAL FOOTER
     ========================================================================= */
     .site-footer {
-      border-top: 1px solid var(--border-muted);
-      background: rgba(15, 13, 18, 0.6);
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(19, 15, 24, 0.7);
       padding: 2.25rem 0;
     }
 
@@ -907,7 +1047,7 @@
       align-items: center;
       gap: 0.6rem;
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-secondary);
     }
 
@@ -915,7 +1055,7 @@
       padding: 0.5rem 1rem;
       border-radius: var(--radius-sm);
       background: var(--bg-card);
-      border: 1px solid var(--border-muted);
+      border: 1px solid var(--border-subtle);
       font-family: var(--font-mono);
       font-size: 0.78rem;
       color: var(--text-primary);
@@ -928,13 +1068,13 @@
     }
 
     /* =========================================================================
-       10. INTERACTIVE DETAIL MODAL & TOAST NOTIFICATION
+       11. INTERACTIVE DETAIL MODAL & TOAST
     ========================================================================= */
     .modal-overlay {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(7, 6, 8, 0.86);
+      background: rgba(7, 6, 9, 0.88);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       display: none;
@@ -955,13 +1095,13 @@
 
     .modal-box {
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       background: var(--bg-card-elevated);
       border: 1px solid var(--border-pink-strong);
       border-radius: var(--radius-lg);
       padding: 2rem;
       position: relative;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 36px rgba(255, 42, 133, 0.25);
+      box-shadow: 0 24px 60px rgba(7, 6, 9, 0.95), 0 0 36px rgba(255, 62, 165, 0.28);
     }
 
     .modal-close {
@@ -972,7 +1112,7 @@
       height: 36px;
       border-radius: 10px;
       background: var(--bg-card);
-      border: 1px solid var(--border-muted);
+      border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       display: flex;
       align-items: center;
@@ -988,32 +1128,33 @@
     .modal-meta-row {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
     }
 
     .modal-title {
       font-family: var(--font-serif);
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       font-weight: 700;
       color: var(--text-primary);
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.65rem;
     }
 
     .modal-desc {
       color: var(--text-secondary);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       line-height: 1.65;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.25rem;
     }
 
     .modal-specs-list {
       list-style: none;
       background: var(--bg-card);
-      border: 1px solid var(--border-muted);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 1rem 1.25rem;
-      margin-bottom: 1.5rem;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.45rem;
       display: flex;
       flex-direction: column;
       gap: 0.55rem;
@@ -1031,6 +1172,7 @@
       content: '✦';
       color: var(--pink-neon);
       font-size: 0.75rem;
+      flex-shrink: 0;
     }
 
     .modal-footer-actions {
@@ -1056,8 +1198,8 @@
       padding: 0.75rem 1.35rem;
       border-radius: var(--radius-pill);
       font-family: var(--font-mono);
-      font-size: 0.82rem;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 20px var(--pink-glow);
+      font-size: 0.8rem;
+      box-shadow: 0 10px 30px rgba(7, 6, 9, 0.9), 0 0 20px var(--pink-glow);
       display: flex;
       align-items: center;
       gap: 0.6rem;
@@ -1072,9 +1214,13 @@
     }
 
     /* =========================================================================
-       11. RESPONSIVE BREAKPOINTS
+       12. RESPONSIVE BREAKPOINTS
     ========================================================================= */
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
+      .policy-grid {
+        grid-template-columns: 1fr;
+      }
+
       .bento-grid {
         grid-template-columns: 1fr;
       }
@@ -1104,11 +1250,11 @@
   </style>
 </head>
 <body>
-  <!-- Ambient Apothecary Grid Overlay -->
+  <!-- Ambient Thorn Grid -->
   <div class="atmosphere-grid" aria-hidden="true"></div>
 
   <!-- =======================================================================
-       1. STICKY GLASSMORPHIC TOP NAVIGATION
+       1. STICKY NAVIGATION
   ======================================================================== -->
   <header class="site-header">
     <div class="container nav-inner">
@@ -1126,12 +1272,13 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#vault">Drops &amp; Catalog</a>
+        <a href="#vault">Digital Vault</a>
+        <a href="#rules">Digital Rules</a>
         <a href="#about">About</a>
         <a href="#connect">Connect</a>
       </nav>
 
-      <div style="display: flex; align-items: center; gap: 0.6rem;">
+      <div class="nav-right">
         <a href="#connect" class="domain-pill" title="Official Domain">
           <span class="pulse-dot"></span>
           <span>pinkthorn.co</span>
@@ -1145,9 +1292,9 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobileDrawer">
-      <a href="#vault" class="drawer-link">Drops &amp; Catalog</a>
+      <a href="#vault" class="drawer-link">Digital Vault</a>
+      <a href="#rules" class="drawer-link">Digital Rules</a>
       <a href="#about" class="drawer-link">About</a>
       <a href="#connect" class="drawer-link">Connect</a>
     </div>
@@ -1160,84 +1307,93 @@
     <section class="hero-section">
       <div class="hero-radial-glow" aria-hidden="true"></div>
       <div class="container">
-        <!-- Custom Thorned Rose Emblem -->
         <div class="hero-emblem-wrap" aria-hidden="true">
           <svg width="54" height="54" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M32 6L58 32L32 58L6 32L32 6Z" stroke="#ff2a85" stroke-opacity="0.35" stroke-width="1.4"/>
-            <path d="M32 14C26 21 21 26 21 33C21 39.0751 25.9249 44 32 44C38.0751 44 43 39.0751 43 33C43 26 38 21 32 14Z" fill="#ff2a85" fill-opacity="0.18" stroke="#ff2a85" stroke-width="2.2" stroke-linejoin="round"/>
-            <path d="M32 21C28.5 25.2 26.2 28.4 26.2 32.8C26.2 36.0033 28.7967 38.6 32 38.6C35.2033 38.6 37.8 36.0033 37.8 32.8C37.8 28.4 35.5 25.2 32 21Z" fill="#f26dab" fill-opacity="0.3" stroke="#f7edf2" stroke-width="1.5"/>
-            <path d="M32 44V55" stroke="#ff2a85" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M32 47.5L25 45L28.5 49.5" fill="#ff2a85"/>
-            <path d="M32 51L39 48.5L35.5 53" fill="#ff2a85"/>
-            <path d="M16 18L17.2 20.8L20 22L17.2 23.2L16 26L14.8 23.2L12 22L14.8 20.8L16 18Z" fill="#ff85b8"/>
-            <path d="M48 18L49 20.2L51.2 21.2L49 22.2L48 24.4L47 22.2L44.8 21.2L47 20.2L48 18Z" fill="#ff85b8"/>
+            <path d="M32 6L58 32L32 58L6 32L32 6Z" stroke="#ff3ea5" stroke-opacity="0.4" stroke-width="1.4"/>
+            <path d="M32 14C26 21 21 26 21 33C21 39.0751 25.9249 44 32 44C38.0751 44 43 39.0751 43 33C43 26 38 21 32 14Z" fill="#ff3ea5" fill-opacity="0.2" stroke="#ff3ea5" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M32 21C28.5 25.2 26.2 28.4 26.2 32.8C26.2 36.0033 28.7967 38.6 32 38.6C35.2033 38.6 37.8 36.0033 37.8 32.8C37.8 28.4 35.5 25.2 32 21Z" fill="#ff77c2" fill-opacity="0.28" stroke="#fff5fa" stroke-width="1.5"/>
+            <path d="M32 44V55" stroke="#ff3ea5" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M32 47.5L25 45L28.5 49.5" fill="#ff3ea5"/>
+            <path d="M32 51L39 48.5L35.5 53" fill="#ff3ea5"/>
+            <path d="M16 18L17.2 20.8L20 22L17.2 23.2L16 26L14.8 23.2L12 22L14.8 20.8L16 18Z" fill="#ff77c2"/>
+            <path d="M48 18L49 20.2L51.2 21.2L49 22.2L48 24.4L47 22.2L44.8 21.2L47 20.2L48 18Z" fill="#ff77c2"/>
           </svg>
         </div>
 
-        <div>
-          <span class="hero-status-pill">OFFICIAL DIGITAL ATELIER • EST. 2026</span>
+        <div class="hero-badges-row">
+          <span class="hero-status-pill">PINKTHORN.CO • DIGITAL ATELIER</span>
+          <span class="hero-digital-pill">100% DIGITAL GOODS • DIGITAL CURRENCY ONLY</span>
         </div>
 
         <h1 class="hero-title">The Pink Thorn</h1>
 
         <p class="hero-tagline">
-          Curated digital goods, custom creations, &amp; dark boutique drops.
+          Digital packs, custom digital creations, &amp; dark aesthetic drops—delivered digitally and settled exclusively with digital currency.
         </p>
 
+        <div class="hero-no-physical-banner">
+          <strong>ZERO PHYSICAL ITEMS:</strong> We do NOT sell physical products, merch, prints, or tangible goods. No physical shipping, no boxes, no mailers—digital items &amp; digital currency only.
+        </div>
+
         <div class="hero-actions">
-          <a href="#vault" class="btn btn-primary">Explore The Vault</a>
-          <a href="#connect" class="btn btn-ghost">Get In Touch</a>
+          <a href="#vault" class="btn btn-primary">Explore Digital Vault</a>
+          <a href="#rules" class="btn btn-ghost">Digital Currency Rules</a>
         </div>
       </div>
     </section>
 
-    <!-- Subtle Marquee Ticker -->
+    <!-- Marquee Ticker -->
     <div class="marquee-strip" aria-hidden="true">
       <div class="marquee-track">
         <span>THE PINK THORN</span>
         <span class="accent">✦</span>
+        <span>DIGITAL ITEMS ONLY</span>
+        <span class="accent">✦</span>
+        <span>DIGITAL CURRENCY ONLY</span>
+        <span class="accent">✦</span>
+        <span>NO PHYSICAL GOODS</span>
+        <span class="accent">✦</span>
+        <span>NO SHIPPING</span>
+        <span class="accent">✦</span>
         <span>PINKTHORN.CO</span>
-        <span class="accent">✦</span>
-        <span>DARK BOUTIQUE &amp; DIGITAL ATELIER</span>
-        <span class="accent">✦</span>
-        <span>SMALL BATCH DROPS</span>
-        <span class="accent">✦</span>
-        <span>CUSTOM COMMISSIONS OPEN</span>
         <span class="accent">✦</span>
         <span>THE PINK THORN</span>
         <span class="accent">✦</span>
+        <span>DIGITAL ITEMS ONLY</span>
+        <span class="accent">✦</span>
+        <span>DIGITAL CURRENCY ONLY</span>
+        <span class="accent">✦</span>
+        <span>NO PHYSICAL GOODS</span>
+        <span class="accent">✦</span>
+        <span>NO SHIPPING</span>
+        <span class="accent">✦</span>
         <span>PINKTHORN.CO</span>
-        <span class="accent">✦</span>
-        <span>DARK BOUTIQUE &amp; DIGITAL ATELIER</span>
-        <span class="accent">✦</span>
-        <span>SMALL BATCH DROPS</span>
-        <span class="accent">✦</span>
-        <span>CUSTOM COMMISSIONS OPEN</span>
         <span class="accent">✦</span>
       </div>
     </div>
 
     <!-- =====================================================================
-         3. INTERACTIVE 'THE VAULT' (CATALOG / SHOWCASE)
+         3. INTERACTIVE 'THE VAULT' (100% DIGITAL CATALOG)
     ====================================================================== -->
     <section id="vault" class="section-block">
       <div class="container">
         <div class="vault-header">
           <div>
-            <span class="section-eyebrow">// DROPS &amp; CATALOG</span>
-            <h2 class="section-title">The Vault</h2>
+            <span class="section-eyebrow">// 100% DIGITAL RELEASES</span>
+            <h2 class="section-title">The Digital Vault</h2>
+            <p class="section-lead">
+              Every listing below is a digital file, digital bundle, or custom digital commission paid with digital currency. Nothing ships physically.
+            </p>
           </div>
 
           <div class="vault-controls">
-            <!-- Category Filter Tabs -->
-            <div class="filter-tabs" role="tablist" aria-label="Filter catalog categories">
+            <div class="filter-tabs" role="tablist" aria-label="Filter digital catalog categories">
               <button type="button" class="filter-tab active" data-category="All">All</button>
-              <button type="button" class="filter-tab" data-category="Creations">Creations</button>
-              <button type="button" class="filter-tab" data-category="Digital">Digital</button>
-              <button type="button" class="filter-tab" data-category="Shop & Drops">Shop &amp; Drops</button>
+              <button type="button" class="filter-tab" data-category="Digital Packs">Digital Packs</button>
+              <button type="button" class="filter-tab" data-category="Custom Digital">Custom Digital</button>
+              <button type="button" class="filter-tab" data-category="Digital Drops">Digital Drops</button>
             </div>
 
-            <!-- Live Search Input -->
             <div class="search-box">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="11" cy="11" r="7" />
@@ -1247,43 +1403,97 @@
                 type="search"
                 id="vaultSearch"
                 class="search-input"
-                placeholder="Search drops, tags, editions..."
-                aria-label="Search The Vault"
+                placeholder="Search digital packs, formats, tags..."
+                aria-label="Search The Digital Vault"
               />
             </div>
           </div>
         </div>
 
-        <!-- Collector Cards Grid -->
         <div class="vault-grid" id="vaultGrid">
-          <!-- Cards populated dynamically from VAULT_ITEMS in <script> -->
+          <!-- Populated dynamically from VAULT_ITEMS -->
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         4. 'THE ETHOS / ABOUT' SPLIT BENTO SECTION
+         4. DIGITAL-ONLY & DIGITAL CURRENCY POLICY CARDS
     ====================================================================== -->
-    <section id="about" class="section-block" style="padding-top: 1.5rem;">
+    <section id="rules" class="section-block" style="padding-top: 1rem;">
+      <div class="container">
+        <span class="section-eyebrow">// CLEAR BOUNDARIES</span>
+        <h2 class="section-title">Digital Only. Digital Currency Only.</h2>
+        <p class="section-lead">
+          Read this before reaching out: The Pink Thorn operates strictly in the digital space with zero physical fulfillment.
+        </p>
+
+        <div class="policy-grid">
+          <article class="policy-card">
+            <div class="policy-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Only Digital Items</h3>
+            <p>
+              All releases are strictly digital—such as downloadable graphics, UI kits, icon sets, digital collectibles, or custom digital commissions.
+            </p>
+            <span class="policy-pill">DIGITAL DELIVERY ONLY</span>
+          </article>
+
+          <article class="policy-card">
+            <div class="policy-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v10M9.5 9.5h4.5a2 2 0 010 4h-4a2 2 0 000 4h4.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Digital Currency Only</h3>
+            <p>
+              Payments are accepted exclusively in digital currency. Confirm exact accepted digital currency options and wallet/transfer details before sending anything.
+            </p>
+            <span class="policy-pill">DIGITAL CURRENCY ONLY</span>
+          </article>
+
+          <article class="policy-card">
+            <div class="policy-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Zero Physical Things</h3>
+            <p>
+              There are NO physical items for sale on pinkthorn.co. No clothing, no pins, no prints, no physical packaging, and no shipping addresses needed.
+            </p>
+            <span class="policy-pill">NO PHYSICAL GOODS • NO SHIPPING</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. THE ETHOS / ABOUT SPLIT BENTO SECTION
+    ====================================================================== -->
+    <section id="about" class="section-block" style="padding-top: 1.25rem;">
       <div class="container">
         <div class="bento-grid">
-          <!-- Main Manifesto Card -->
           <div class="bento-main">
             <div>
               <span class="section-eyebrow">// THE ETHOS</span>
               <h2 class="section-title" style="margin-bottom: 1rem;">
-                Velvet Shadows &amp; Neon Thorns
+                Void Black, Neon Pink &amp; Pure Digital Craft
               </h2>
               <p>
-                <strong>The Pink Thorn</strong> is an independent digital atelier and dark boutique built for collectors of sharp aesthetics, Y2K nostalgia, and gothic-luxe design. Every piece in the vault—whether a digital asset pack, a custom commission, or a limited physical drop—is crafted with obsessive detail and zero mass-produced filler.
+                <strong>The Pink Thorn</strong> is an independent digital atelier built around dark boutique aesthetics, sharp visual systems, and digital-native releases. Every item is created digitally, paid for with digital currency, and delivered digitally—with zero physical inventory or shipping logistics.
               </p>
             </div>
             <p style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-rose);">
-              ✦ Curated in the void • Delivered worldwide at pinkthorn.co
+              ✦ 100% Digital Items • Digital Currency Only • pinkthorn.co
             </p>
           </div>
 
-          <!-- Quick-Spec Cards Stack -->
           <div class="bento-specs">
             <div class="spec-card">
               <div class="spec-icon" aria-hidden="true">
@@ -1292,8 +1502,8 @@
                 </svg>
               </div>
               <div>
-                <h3>100% Independent</h3>
-                <p>Artist-owned and operated with direct creator-to-collector care.</p>
+                <h3>Digital-First Catalog</h3>
+                <p>Packs, visual assets, and custom digital work—no physical goods at all.</p>
               </div>
             </div>
 
@@ -1305,21 +1515,20 @@
                 </svg>
               </div>
               <div>
-                <h3>Custom &amp; Curated</h3>
-                <p>Bespoke commissions and small-batch drops designed to stand out.</p>
+                <h3>Digital Currency Settlement</h3>
+                <p>Settled strictly via digital currency—no physical shipping or boxes.</p>
               </div>
             </div>
 
             <div class="spec-card">
               <div class="spec-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="9"/>
-                  <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linejoin="round"/>
                 </svg>
               </div>
               <div>
-                <h3>Worldwide Digital &amp; Drops</h3>
-                <p>Instant digital downloads alongside tracked global boutique releases.</p>
+                <h3>Direct Digital Delivery</h3>
+                <p>Files and digital commissions delivered directly after digital currency confirmation.</p>
               </div>
             </div>
           </div>
@@ -1328,19 +1537,18 @@
     </section>
 
     <!-- =====================================================================
-         5. 'CONNECT & SOCIALS' SECTION
+         6. CONNECT & SOCIALS SECTION
     ====================================================================== -->
     <section id="connect" class="section-block">
       <div class="container">
         <div class="connect-wrap">
-          <span class="section-eyebrow">// CONNECT &amp; PORTALS</span>
-          <h2 class="section-title">Step Into The Dark</h2>
+          <span class="section-eyebrow">// DIGITAL INQUIRIES</span>
+          <h2 class="section-title">Connect With The Pink Thorn</h2>
           <p class="connect-subtitle">
-            Reach out for custom orders, drop alerts, or collaborations. Tap below to copy our Discord handle or open our official channels.
+            For digital item inquiries, custom digital work, or digital currency payment details (no physical items or shipping).
           </p>
 
           <div class="connect-grid">
-            <!-- Click-to-Copy Discord Handle -->
             <button type="button" class="connect-card" id="copyDiscordBtn">
               <div class="connect-left">
                 <div class="connect-icon" aria-hidden="true">
@@ -1356,7 +1564,6 @@
               <span class="connect-action-tag">COPY</span>
             </button>
 
-            <!-- Direct Email Copy -->
             <button type="button" class="connect-card" id="copyEmailBtn">
               <div class="connect-left">
                 <div class="connect-icon" aria-hidden="true">
@@ -1366,31 +1573,29 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="connect-title">Direct Inquiries</div>
+                  <div class="connect-title">Digital Inquiries Email</div>
                   <div class="connect-handle">hello@pinkthorn.co</div>
                 </div>
               </div>
               <span class="connect-action-tag">COPY</span>
             </button>
 
-            <!-- Storefront / Shop Link (Replace href with your shop URL) -->
             <a href="#vault" class="connect-card">
               <div class="connect-left">
                 <div class="connect-icon" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M6 7h12l1 13H5L6 7z" stroke-linejoin="round"/>
-                    <path d="M9 7V5a3 3 0 016 0v2" stroke-linecap="round"/>
+                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                    <path d="M8 12h8M12 8v8" stroke-linecap="round"/>
                   </svg>
                 </div>
                 <div>
-                  <div class="connect-title">Boutique Storefront</div>
+                  <div class="connect-title">Digital Vault Index</div>
                   <div class="connect-handle">pinkthorn.co/#vault</div>
                 </div>
               </div>
-              <span class="connect-action-tag">BROWSE ↗</span>
+              <span class="connect-action-tag">VIEW ↗</span>
             </a>
 
-            <!-- Social / Portfolio Link (Replace href with your Instagram/TikTok/GitHub) -->
             <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="connect-card">
               <div class="connect-left">
                 <div class="connect-icon" aria-hidden="true">
@@ -1399,7 +1604,7 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="connect-title">Socials &amp; Archive</div>
+                  <div class="connect-title">Socials &amp; Updates</div>
                   <div class="connect-handle">@thepinkthorn</div>
                 </div>
               </div>
@@ -1412,7 +1617,7 @@
   </main>
 
   <!-- =======================================================================
-       6. MINIMAL FOOTER
+       7. FOOTER
   ======================================================================== -->
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -1421,7 +1626,7 @@
           <path d="M16 4C12.8 8.2 10 11.5 10 16C10 19.3 12.7 22 16 22C19.3 22 22 19.3 22 16C22 11.5 19.2 8.2 16 4Z" stroke="currentColor" stroke-width="2.2"/>
           <path d="M16 22V29M16 25L12 23.5M16 27L20 25.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
         </svg>
-        <span>© 2026 The Pink Thorn • pinkthorn.co</span>
+        <span>© 2026 The Pink Thorn • pinkthorn.co • Digital Items &amp; Digital Currency Only (No Physical Goods)</span>
       </div>
 
       <button type="button" class="back-to-top" id="backToTopBtn">Back to Top ↑</button>
@@ -1429,7 +1634,7 @@
   </footer>
 
   <!-- =======================================================================
-       INTERACTIVE DETAIL MODAL
+       8. INTERACTIVE DETAIL MODAL
   ======================================================================== -->
   <div class="modal-overlay" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
@@ -1437,7 +1642,8 @@
 
       <div class="modal-meta-row">
         <span class="card-category" id="modalCategory">CATEGORY</span>
-        <span class="status-badge" id="modalStatus">Available</span>
+        <span class="status-badge" id="modalStatus">Digital Only</span>
+        <span class="status-badge">Digital Currency Only</span>
       </div>
 
       <h3 class="modal-title" id="modalTitle">Item Title</h3>
@@ -1449,7 +1655,7 @@
 
       <div class="modal-footer-actions">
         <button type="button" class="btn btn-primary" id="modalInquireBtn">
-          Copy Inquiry Note &amp; Connect ✦
+          Copy Digital Currency Inquiry ✦
         </button>
         <button type="button" class="btn btn-ghost" id="modalSecondaryClose">
           Close
@@ -1465,118 +1671,116 @@
   </div>
 
   <!-- =======================================================================
-       VANILLA JAVASCRIPT (EDITABLE CATALOG DATA + INTERACTIVITY)
+       9. VANILLA JAVASCRIPT (DIGITAL CATALOG + FILTER/SEARCH + MODAL)
   ======================================================================== -->
   <script>
     /**
      * =========================================================================
-     * EDITABLE VAULT DATA (`VAULT_ITEMS`)
-     * Add, remove, or edit items here!
-     * Categories must match tabs: 'Creations', 'Digital', or 'Shop & Drops'
-     * Status options: 'Available', 'Limited', 'Custom Order', 'Archive'
-     * Icon keys: 'rose', 'sparkle', 'crystal', 'dagger', 'crown', 'orb'
+     * EDITABLE DIGITAL CATALOG (`VAULT_ITEMS`)
+     * Categories must match tabs: 'Digital Packs', 'Custom Digital', or 'Digital Drops'
+     * Every item is strictly digital and settled with digital currency (no physical goods).
      * =========================================================================
      */
     const VAULT_ITEMS = [
       {
-        id: 'thorn-01',
-        title: 'Velvet Rose Relic Pin',
-        category: 'Shop & Drops',
-        status: 'Limited',
-        tier: '$18 • Edition of 50',
-        tags: ['enamel', 'pin', 'boutique', 'drop', 'accessories'],
-        icon: 'rose',
-        shortDesc: 'Hard-enamel void black & neon pink collector pin with twin clutch backing.',
-        fullDesc: 'Cast in dark gunmetal plating with luminous neon-pink enamel fill. Each pin arrives mounted on a foil-stamped apothecary backing card.',
-        specs: [
-          '1.75-inch hard enamel with black nickel finish',
-          'Numbered collector backing card included',
-          'Ships worldwide in protective velvet pouch'
-        ]
-      },
-      {
-        id: 'thorn-02',
-        title: 'Cyber-Gothic UI & Stream Kit',
-        category: 'Digital',
-        status: 'Available',
-        tier: '$24 • Instant Download',
-        tags: ['overlay', 'stream', 'graphics', 'png', 'svg', 'y2k'],
+        id: 'pt-dig-01',
+        title: 'Velvet Thorn UI & Overlay Pack',
+        category: 'Digital Packs',
+        status: 'Digital Only',
+        tier: 'Digital Currency • Digital File Pack',
+        tags: ['digital', 'ui', 'overlay', 'png', 'svg', 'digital currency'],
         icon: 'sparkle',
-        shortDesc: 'Modular dark-boutique overlays, alerts, and vector thorn dividers for creators.',
-        fullDesc: 'A complete visual package designed for streamers, profile builders, and digital artists. Includes high-res transparent PNGs and scalable SVG elements.',
+        shortDesc: 'Digital dark-pink overlays, badges, and vector thorn dividers delivered digitally.',
+        fullDesc: 'A 100% digital asset pack crafted in void black and neon pink. Delivered digitally after digital currency payment—no physical item or shipping.',
         specs: [
-          '40+ transparent PNG & editable SVG assets',
-          'Custom neon-pink badges, frames & dividers',
-          'Commercial & personal creator license'
+          '100% digital files (transparent PNG & vector SVG)',
+          'Paid exclusively with digital currency',
+          'No physical goods or shipping'
         ]
       },
       {
-        id: 'thorn-03',
-        title: 'Bespoke Aesthetic Commission',
-        category: 'Creations',
-        status: 'Custom Order',
-        tier: 'From $45 • Slots Open',
-        tags: ['custom', 'commission', 'branding', 'logo', 'art'],
-        icon: 'crown',
-        shortDesc: 'One-of-one custom emblems, profile layouts, or bespoke handmade pieces.',
-        fullDesc: 'Work directly with The Pink Thorn to bring a custom dark-luxe visual identity, illustration, or personalized piece to life from concept to final polish.',
-        specs: [
-          '1-on-1 concept consultation via Discord or Email',
-          '2 rounds of detailed revisions included',
-          'Turnaround time: 5–10 business days'
-        ]
-      },
-      {
-        id: 'thorn-04',
-        title: 'Nocturne Icon & Glyph Pack',
-        category: 'Digital',
-        status: 'Available',
-        tier: '$12 • 80+ Glyphs',
-        tags: ['icons', 'glyphs', 'mobile', 'theme', 'dark'],
+        id: 'pt-dig-02',
+        title: 'Nocturne Rose Icon & Wallpaper Set',
+        category: 'Digital Packs',
+        status: 'Digital Only',
+        tier: 'Digital Currency • Instant Digital Pack',
+        tags: ['digital', 'icons', 'glyphs', 'wallpapers', 'digital currency'],
         icon: 'crystal',
-        shortDesc: 'Minimalist void-black & rose-pink app icons for iOS, Android, and desktop.',
-        fullDesc: 'Transform your home screen into a dark apothecary sanctuary. Crisp line-art glyphs crafted on a uniform grid for effortless aesthetic customization.',
+        shortDesc: 'Digital icon set and dark rose wallpapers for screens—strictly digital delivery.',
+        fullDesc: 'High-resolution digital icons and matching dark wallpapers for mobile and desktop setups. Digital currency only; zero physical products.',
         specs: [
-          '85 high-resolution 1024×1024px icons',
-          'Includes matching void-black gradient wallpapers',
-          'Instant ZIP archive delivery'
+          'Digital image files included (no physical print)',
+          'Settled strictly in digital currency',
+          'Digital delivery only — no shipping'
         ]
       },
       {
-        id: 'thorn-05',
-        title: 'Obsidian Thorn Choker',
-        category: 'Creations',
-        status: 'Limited',
-        tier: '$34 • Handcrafted',
-        tags: ['jewelry', 'choker', 'handmade', 'gothic', 'silver'],
+        id: 'pt-dig-03',
+        title: 'Custom Digital Aesthetic Commission',
+        category: 'Custom Digital',
+        status: 'Digital Only',
+        tier: 'Digital Currency • Custom Digital Slot',
+        tags: ['custom', 'digital', 'commission', 'art', 'digital currency'],
+        icon: 'crown',
+        shortDesc: 'Bespoke digital artwork, emblems, or layouts—paid and delivered digitally.',
+        fullDesc: 'Custom digital work tailored to your aesthetic and delivered as digital files. Settled with digital currency—no physical items or physical shipping.',
+        specs: [
+          'Custom digital creation delivered via digital files',
+          'Digital currency payment only',
+          'Zero physical items or tangible shipping'
+        ]
+      },
+      {
+        id: 'pt-dig-04',
+        title: 'Pink Thorn Digital Edition #04',
+        category: 'Digital Drops',
+        status: 'Digital Drop',
+        tier: 'Digital Currency • Limited Digital Edition',
+        tags: ['drop', 'digital', 'edition', 'collectible', 'digital currency'],
+        icon: 'rose',
+        shortDesc: 'Limited-edition digital release in void black & neon pink—digital currency only.',
+        fullDesc: 'A small-edition digital release from The Pink Thorn. Everything is digital—no physical tokens, no physical packaging, and no shipping.',
+        specs: [
+          'Limited digital edition release',
+          'Digital currency only',
+          'No physical item or shipping'
+        ]
+      },
+      {
+        id: 'pt-dig-05',
+        title: 'Thorn Sigil & Banner Digital Kit',
+        category: 'Custom Digital',
+        status: 'Digital Only',
+        tier: 'Digital Currency • Digital Bundle',
+        tags: ['sigil', 'banner', 'digital', 'branding', 'digital currency'],
         icon: 'dagger',
-        shortDesc: 'Hand-assembled steel chain choker featuring a sculpted pink-tinted thorn charm.',
-        fullDesc: 'Lightweight, tarnish-resistant stainless steel links paired with our signature centerpiece thorn pendant. Adjustable clasp for a custom fit.',
+        shortDesc: 'Custom digital sigils, profile banners, and typography assets—digital only.',
+        fullDesc: 'Designed for digital profiles, communities, and dark themes. Paid in digital currency and delivered digitally with zero physical merchandise.',
         specs: [
-          '316L hypoallergenic stainless steel chain',
-          'Adjustable 13" to 17" length with extender',
-          'Hand-assembled in small studio batches'
+          '100% digital deliverables (no physical merch)',
+          'Digital currency required',
+          'No shipping addresses required or used'
         ]
       },
       {
-        id: 'thorn-06',
-        title: 'Genesis Capsule 00',
-        category: 'Shop & Drops',
+        id: 'pt-dig-06',
+        title: 'Genesis Digital Archive 00',
+        category: 'Digital Drops',
         status: 'Archive',
-        tier: 'Vaulted • Sold Out',
-        tags: ['archive', 'capsule', 'sold out', 'legacy'],
+        tier: 'Digital Currency • Archived Digital Drop',
+        tags: ['archive', 'digital', 'drop', 'legacy', 'digital currency'],
         icon: 'orb',
-        shortDesc: 'Our inaugural study in void-black textures and neon rose typography.',
-        fullDesc: 'The founding collection that established The Pink Thorn aesthetic. Preserved in the vault archive for reference and collector provenance.',
+        shortDesc: 'Archived inaugural digital release from The Pink Thorn—strictly digital.',
+        fullDesc: 'An archived digital drop from our founding release. Kept in the vault for reference; all Pink Thorn releases are digital-only with digital currency.',
         specs: [
-          'Original 2026 founding release',
-          'Archived — no restocks planned',
-          'Reference piece for upcoming Season 02'
+          'Archived digital release (no physical item)',
+          'Digital currency policy applies',
+          'No physical goods or shipping'
         ]
       }
     ];
 
-    /* Inline SVG Artwork Dictionary (Zero external icon dependencies) */
+    /* Inline SVG Artwork Dictionary */
     const ARTWORK_SVGS = {
       rose: `<svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9">
                <path d="M16 4C12.8 8.2 10 11.5 10 16C10 19.3 12.7 22 16 22C19.3 22 22 19.3 22 16C22 11.5 19.2 8.2 16 4Z"/>
@@ -1603,7 +1807,7 @@
             </svg>`
     };
 
-    /* State & DOM Elements */
+    /* State & DOM References */
     let activeCategory = 'All';
     let searchQuery = '';
     let selectedItem = null;
@@ -1615,16 +1819,16 @@
 
     /* Render Vault Cards */
     function renderVault() {
-      const normalizedQuery = searchQuery.trim().toLowerCase();
+      const normalized = searchQuery.trim().toLowerCase();
 
       const filtered = VAULT_ITEMS.filter(item => {
         const matchesCategory = activeCategory === 'All' || item.category === activeCategory;
         const matchesSearch =
-          !normalizedQuery ||
-          item.title.toLowerCase().includes(normalizedQuery) ||
-          item.shortDesc.toLowerCase().includes(normalizedQuery) ||
-          item.category.toLowerCase().includes(normalizedQuery) ||
-          item.tags.some(tag => tag.toLowerCase().includes(normalizedQuery));
+          !normalized ||
+          item.title.toLowerCase().includes(normalized) ||
+          item.shortDesc.toLowerCase().includes(normalized) ||
+          item.category.toLowerCase().includes(normalized) ||
+          item.tags.some(tag => tag.toLowerCase().includes(normalized));
 
         return matchesCategory && matchesSearch;
       });
@@ -1634,7 +1838,7 @@
       if (filtered.length === 0) {
         vaultGrid.innerHTML = `
           <div class="empty-state">
-            <p style="font-family: var(--font-mono); color: var(--text-rose); margin-bottom: 0.4rem;">NO ARTIFACTS FOUND</p>
+            <p style="font-family: var(--font-mono); color: var(--text-rose); margin-bottom: 0.4rem;">NO DIGITAL ITEMS MATCH</p>
             <p style="font-size: 0.9rem;">Try clearing your search or switching category tabs.</p>
           </div>
         `;
@@ -1664,6 +1868,12 @@
 
             <h3 class="card-title">${item.title}</h3>
             <p class="card-desc">${item.shortDesc}</p>
+
+            <div class="card-tags-row">
+              <span class="card-mini-tag">Digital Only</span>
+              <span class="card-mini-tag">Digital Currency Only</span>
+              <span class="card-mini-tag">No Physical Goods</span>
+            </div>
           </div>
 
           <div class="card-footer">
@@ -1735,16 +1945,16 @@
       }
     });
 
-    /* Modal Inquiry Action -> Copies pre-formatted inquiry & scrolls to Connect */
+    /* Modal Inquiry Action -> Copies digital-currency inquiry template & scrolls to Connect */
     document.getElementById('modalInquireBtn').addEventListener('click', () => {
       if (!selectedItem) return;
-      const note = `Hi The Pink Thorn! I'm interested in "${selectedItem.title}" (${selectedItem.tier}) from pinkthorn.co.`;
-      copyToClipboard(note, 'Inquiry note copied! Paste it in Discord or Email.');
+      const inquiry = `Hi The Pink Thorn (pinkthorn.co)! I'm inquiring about the digital item "${selectedItem.title}" (digital delivery, digital currency only—no physical item).`;
+      copyToClipboard(inquiry, 'Digital currency inquiry copied!');
       closeItemModal();
       document.getElementById('connect').scrollIntoView({ behavior: 'smooth' });
     });
 
-    /* Clipboard Copy + Toast Banner */
+    /* Clipboard + Toast */
     let toastTimer;
     function copyToClipboard(text, message) {
       const textarea = document.createElement('textarea');
