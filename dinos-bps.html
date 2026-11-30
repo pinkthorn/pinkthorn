@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dinos &amp; BPs | The Pink Thorn</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ff4da6" stroke-width="1.8">
+          <path d="M12 2L19 12L12 22L5 12L12 2Z" />
+          <circle cx="12" cy="12" r="2.5" fill="#ff2a85" stroke="none" />
+        </svg>
+        <span>The Pink Thorn</span>
+      </a>
+      <nav class="desktop-nav">
+        <a href="dinos-bps.html" class="nav-link active">Dinos &amp; BPs</a>
+        <a href="digital-rules.html" class="nav-link">Digital Rules</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="connect.html" class="nav-link">Connect</a>
+      </nav>
+      <a href="connect.html" class="domain-pill"><span class="domain-dot"></span>pinkthorn.co</a>
+      <button class="mobile-toggle" id="menuBtn" type="button">MENU</button>
+    </div>
+    <nav class="mobile-drawer" id="drawer">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="dinos-bps.html" class="nav-link active">Dinos &amp; BPs</a>
+      <a href="digital-rules.html" class="nav-link">Digital Rules</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="connect.html" class="nav-link">Connect</a>
+    </nav>
+  </header>
+
+  <main class="container page-wrap">
+    <h1 class="page-heading">Dinos &amp; Blueprints</h1>
+    <p class="page-lead">Digital dinos, creature lines, stat/trait lines, max-level wilds, and BPs. Digital currency only.</p>
+
+    <div class="filter-row" id="filters">
+      <button class="filter-btn active" data-type="all">All</button>
+      <button class="filter-btn" data-type="dinos">Dinos &amp; Lines</button>
+      <button class="filter-btn" data-type="bps">Blueprints (BPs)</button>
+      <button class="filter-btn" data-type="wilds">Wilds &amp; Traits</button>
+    </div>
+
+    <div class="card-grid" id="list"></div>
+  </main>
+
+  <div class="bottom-ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>PINKTHORN.CO</span><span class="ticker-plus">+</span>
+      <span>THE PINK THORN</span><span class="ticker-plus">+</span>
+      <span>DIGITAL DINOS &amp; LINES</span><span class="ticker-plus">+</span>
+      <span>BLUEPRINTS (BPS)</span><span class="ticker-plus">+</span>
+      <span>PINKTHORN.CO</span><span class="ticker-plus">+</span>
+      <span>THE PINK THORN</span><span class="ticker-plus">+</span>
+      <span>DIGITAL DINOS &amp; LINES</span><span class="ticker-plus">+</span>
+      <span>BLUEPRINTS (BPS)</span><span class="ticker-plus">+</span>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('drawer').classList.toggle('open');
+    });
+
+    // Add or edit your dinos, wilds, traits, and BPs here:
+    const ITEMS = [
+      { name: "Carcharodontosaurus Line", cat: "dinos", label: "Dinos & Lines", note: "Mutated line • Digital only" },
+      { name: "Drakeling & Drakyros Lines", cat: "dinos", label: "Dinos & Lines", note: "Bred lines • Digital only" },
+      { name: "Desmodus & Cosmo Lines", cat: "dinos", label: "Dinos & Lines", note: "Utility/combat lines • Digital only" },
+      { name: "Saddle & Gear Blueprints (BPs)", cat: "bps", label: "Blueprints (BPs)", note: "High-tier BPs • Digital transfer" },
+      { name: "Max Wilds & Standard Traits", cat: "wilds", label: "Wilds & Traits", note: "Standard game traits • Digital only" }
+    ];
+
+    let currentCat = 'all';
+    const listEl = document.getElementById('list');
+
+    function draw() {
+      const shown = ITEMS.filter(x => currentCat === 'all' || x.cat === currentCat);
+      listEl.innerHTML = shown.map(x => `
+        <article class="vault-card">
+          <div>
+            <span class="card-tag">${x.label}</span>
+            <h3>${x.name}</h3>
+            <p>${x.note}</p>
+          </div>
+          <a href="connect.html?item=${encodeURIComponent(x.name)}" style="color:var(--pink-rose); font-size:0.86rem; font-weight:600;">Request →</a>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('filters').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('filter-btn')) return;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      currentCat = e.target.dataset.type;
+      draw();
+    });
+
+    draw();
+  </script>
+</body>
+</html>
