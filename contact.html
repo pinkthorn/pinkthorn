@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trade &amp; Contact | The Pink Thorn</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-dot"></span>
+        The Pink Thorn
+      </a>
+      <nav class="desktop-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="catalog.html" class="nav-link">Dinos &amp; BPs</a>
+        <a href="policy.html" class="nav-link">Digital Rules</a>
+        <a href="contact.html" class="nav-link active">Trade / Contact</a>
+      </nav>
+      <button class="mobile-menu-btn" id="menuToggle" aria-label="Toggle menu">Menu ☰</button>
+    </div>
+    <nav class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="catalog.html" class="nav-link">Dinos &amp; BPs</a>
+      <a href="policy.html" class="nav-link">Digital Rules</a>
+      <a href="contact.html" class="nav-link active">Trade / Contact</a>
+    </nav>
+  </header>
+
+  <main class="container page-section">
+    <div class="section-header">
+      <span class="pill-badge">Digital Trade Builder</span>
+      <h1 class="section-title">Request a Digital Dino or BP</h1>
+      <p class="section-subtitle">
+        Fill out the quick form below to generate a clean copy-paste order note for Discord or in-game chat. Reminder: <strong>digital items &amp; digital currency only</strong>.
+      </p>
+    </div>
+
+    <div class="card" style="max-width:620px;">
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div>
+          <label style="display:block; font-size:0.85rem; color:var(--text-soft); margin-bottom:6px;">Requested Dino / Line / BP</label>
+          <input type="text" id="itemInput" class="input-field" placeholder="e.g. Carcharodontosaurus Line" />
+        </div>
+        <div>
+          <label style="display:block; font-size:0.85rem; color:var(--text-soft); margin-bottom:6px;">In-Game Name / Handle</label>
+          <input type="text" id="handleInput" class="input-field" placeholder="Your Discord or survivor name" />
+        </div>
+        <div>
+          <label style="display:block; font-size:0.85rem; color:var(--text-soft); margin-bottom:6px;">Notes (Stats, Traits, Qty)</label>
+          <textarea id="notesInput" rows="3" class="textarea-field" placeholder="Any specific traits, breeding pair, or BP details..."></textarea>
+        </div>
+        <button id="copyBtn" class="btn btn-primary" type="button">Copy Digital Trade Note</button>
+        <p id="copyStatus" style="font-size:0.85rem; color:var(--pink-rose); min-height:20px;"></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">The Pink Thorn • pinkthorn.co • Strictly Digital Goods &amp; Digital Currency Only</div>
+  </footer>
+
+  <script>
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      document.getElementById('mobileDrawer').classList.toggle('open');
+    });
+
+    // Pre-fill item if coming from catalog.html?item=...
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('item')) {
+      document.getElementById('itemInput').value = params.get('item');
+    }
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const item = document.getElementById('itemInput').value || 'Not specified';
+      const handle = document.getElementById('handleInput').value || 'Not specified';
+      const notes = document.getElementById('notesInput').value || 'None';
+
+      const summary = [
+        '--- THE PINK THORN (DIGITAL ORDER) ---',
+        `Item: ${item}`,
+        `Handle: ${handle}`,
+        `Notes: ${notes}`,
+        'Confirmed: Digital-only asset & digital currency trade.'
+      ].join('\n');
+
+      await navigator.clipboard.writeText(summary);
+      document.getElementById('copyStatus').textContent = 'Copied! Paste this directly into Discord or trade chat.';
+    });
+  </script>
+</body>
+</html>
