@@ -516,7 +516,7 @@ a {
     }
 
      /* Marquee Ticker */
-    .marquee-strip {
+    div.marquee-strip {
       border-top: 1px solid var(--border-subtle);
       border-bottom: 1px solid var(--border-subtle);
       background: rgba(19, 15, 24, 0.85);
@@ -527,7 +527,7 @@ a {
       z-index: 1;
     }
 
-    .marquee-track {
+    div.marquee-track {
       display: inline-flex;
       gap: 2.25rem;
       font-family: var(--font-mono);
@@ -538,7 +538,7 @@ a {
       animation: marqueeScroll 30s linear infinite;
     }
 
-    .marquee-track span.accent {
+    div.marquee-track span.accent {
       color: var(--pink-rose);
     }
 
