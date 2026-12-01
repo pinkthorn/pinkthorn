@@ -136,14 +136,15 @@
       grid.innerHTML = filtered.map(item => `
 <article class="card">
           <div class="card-body">
-            <div class="tag-row">
-              <span class="tag">${item.badge}</span>
-            </div>
+
             <h3>${item.title}</h3>
                       ${item.image ? `<img src="${item.image}" alt="${item.title}" class="card-img" loading="lazy" />` : ''}
 
             <p>${item.desc}</p>
           </div>
+                      <div class="tag-row">
+              <span class="tag">${item.badge}</span>
+            </div>
           <div class="card-footer">
             <span>${item.currency}</span>
             <a href="contact.html?item=${encodeURIComponent(item.title)}" style="color:var(--pink-neon); font-weight:600;">Request →</a>
