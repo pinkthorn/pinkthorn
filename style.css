@@ -258,7 +258,7 @@ a {
   border-radius: var(--radius-md);
   padding: 22px;
   transition: var(--transition);
-  display: flex;
+  display: grid;
   flex-direction: column;
   justify-content: space-between;
 }
