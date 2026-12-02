@@ -10,7 +10,7 @@
   <header class="site-header">
     <div class="container nav-bar">
       <a href="index.html" class="brand-link">
-<span class="brand-icon-box">
+        <span class="brand-icon-box">
           <!-- Custom Thorned Rose SVG Mark -->
           <svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M16 4C12.8 8.2 10 11.5 10 16C10 19.3137 12.6863 22 16 22C19.3137 22 22 19.3137 22 16C22 11.5 19.2 8.2 16 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
@@ -22,33 +22,20 @@
         <span class="brand-wordmark">THE PINK THORN</span>
       </a>
       <nav class="desktop-nav">
-        <a href="index.html" class="nav-link active">Home</a>
-        <a href="catalog.html" class="nav-link">Dinos &amp; BPs</a>
-        <a href="policy.html" class="nav-link">Digital Rules</a>
-        <a href="contact.html" class="nav-link">Trade / Contact</a>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="catalog.html" class="nav-link active">Catalog</a>
+        <a href="policy.html" class="nav-link">Rules n' Regs</a>
+        <a href="contact.html" class="nav-link">Contact</a>
       </nav>
-      <button class="mobile-menu-btn" id="menuToggle" aria-label="Toggle menu">Menu ☰</button>
+      <button class="mobile-menu-btn" id="menuToggle" aria-label="Toggle menu">☰</button>
     </div>
     <nav class="mobile-drawer" id="mobileDrawer">
-      <a href="index.html" class="nav-link active">Home</a>
-      <a href="catalog.html" class="nav-link">Dinos &amp; BPs</a>
-      <a href="policy.html" class="nav-link">Digital Rules</a>
-      <a href="contact.html" class="nav-link">Trade / Contact</a>
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="catalog.html" class="nav-link active">Catalog</a>
+      <a href="policy.html" class="nav-link">Rules n' Regs</a>
+      <a href="contact.html" class="nav-link">Contact</a>
     </nav>
   </header>
-
-
-
-
-
-
-
-
-
-
-
-
-
 
   <main class="container page-section">
     <div class="section-header">
@@ -60,12 +47,18 @@
     </div>
 
     <div class="filter-controls">
-      <div class="filter-tabs" id="filterTabs">
-        <button class="filter-btn active" data-cat="all">All</button>
-        <button class="filter-btn" data-cat="dinos">Dinos &amp; Lines</button>
-        <button class="filter-btn" data-cat="bps">Blueprints (BPs)</button>
-        <button class="filter-btn" data-cat="wilds">Wilds &amp; Traits</button>
+      <div class="filter-stack">
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-btn active" data-cat="all">All</button>
+          <button class="filter-btn" data-cat="dinos">Dinos &amp; Lines</button>
+          <button class="filter-btn" data-cat="bps">Blueprints (BPs)</button>
+          <button class="filter-btn" data-cat="wilds">Wilds &amp; Traits</button>
+        </div>
+
+        <!-- Sub-filters appear here dynamically when a category with sub-options is selected -->
+        <div class="subfilter-bar" id="subfilterBar" hidden></div>
       </div>
+
       <input type="text" id="searchInput" class="input-field search-box" placeholder="Search species, traits, BPs..." />
     </div>
 
@@ -81,84 +74,265 @@
       document.getElementById('mobileDrawer').classList.toggle('open');
     });
 
-    // EDIT YOUR DINOS, WILD LINES, AND BLUEPRINTS HERE:
+    // 1. Friendly labels for badges & sub-filter pills
+    const TAG_LABELS = {
+      dinos: "Dinos & Lines",
+      bps: "Blueprints (BPs)",
+      wilds: "Wilds & Traits",
+      carnivores: "Carnivores",
+      flyers: "Flyers",
+      utility: "Utility",
+      saddles: "Saddles",
+      gear: "Gear & Armor"
+    };
+
+    // 2. Sub-filters that appear when a main category tab is clicked
+    const SUBFILTERS = {
+      dinos: ["carnivores", "flyers", "utility", "shoulder", "apex", "aquatic"],
+      bps: ["saddles", "gear", "weapons", "tools", "misc"]
+    };
+
+    // 3. Your catalog items:
+    // - `category`: main tab ("dinos", "bps", "wilds")
+    // - `subtags`: array of sub-filter keys (e.g. ["carnivores"], ["flyers", "utility"])
+    // - `extraBadges`: optional extra badge labels if you want custom ones
     const VAULT_ITEMS = [
       {
-        title: "Carcharodontosaurus Line",
+        title: " Carcharodontosaurus",
         category: "dinos",
-        badge: "Dinos & Lines",
+        subtags: ["carnivores"],
+        images: ["assets/BarbieCarcharo.png"],
+        desc: "Perfect apex predator to take with you anywhere! Fully mutated bloodline in the 'Main 4 (hp, st, wt, ml)' stats.<br> <span class=disclaimer>Pickup: Dino Shop on <font color='ff77c2'>Amissa</font></span>",
+        currency: "46,000 BBs",
+        currencyIcon: true
+      },
+      {
+        title: "Pyromane",
+        category: "dinos",
+        subtags: ["carnivores"],
+        images: [],
         desc: "Mutated melee & health bloodline. Digital in-game delivery only.",
-        currency: "Digital Currency Only"
+        currency: "46,000 BBs",
+        currencyIcon: true
+      },
+      {
+        title: "Gigadesmodus",
+        category: "dinos",
+        subtags: ["flyers", "utility"],
+        extraBadges: ["Mutated"],
+        images: [],
+        desc: "Mutated melee & health bloodline. Digital in-game delivery only.",
+        currency: "46,000 BBs",
+        currencyIcon: true
+      },
+      {
+        title: "Cosmo",
+        category: "dinos",
+        subtags: ["utility"],
+        images: [],
+        desc: "Mutated melee & health bloodline. Digital in-game delivery only.",
+        currency: "46,000 BBs",
+        currencyIcon: true
+      },
+      {
+        title: "Enigmasaur",
+        category: "dinos",
+        subtags: ["carnivores"],
+        images: [],
+        desc: "Mutated melee & health bloodline. Digital in-game delivery only.",
+        currency: "46,000 BBs",
+        currencyIcon: true
       },
       {
         title: "Drakeling Line",
         category: "dinos",
-        badge: "Dinos & Lines",
+        subtags: ["flyers"],
+        images: [],
         desc: "Custom stat-bred Drakeling line with clean lineage tracking.",
-        currency: "Digital Currency Only"
+        currency: "25,700 BBs",
+        currencyIcon: true
       },
       {
-        title: "Desmodus & Cosmo Lines",
+        title: "Desmodus Lines",
         category: "dinos",
-        badge: "Dinos & Lines",
+        subtags: ["flyers", "utility"],
+        images: ["assets/strawscarydesmodus.png"],
         desc: "Utility and combat-ready mutated lines bred for reliability.",
-        currency: "Digital Currency Only"
+        currency: "29,900 BBs",
+        currencyIcon: true
       },
       {
         title: "High-Tier Saddle & Gear BPs",
         category: "bps",
-        badge: "Blueprints (BPs)",
+        subtags: ["saddles", "gear"],
+        images: ["assets/whimsical saddle.png"],
         desc: "Ascendant & Mastercraft armor and saddle blueprints. Digital item transfer.",
-        currency: "Digital Currency Only"
+        currency: "",
+        currencyIcon: true
       },
       {
-        title: "Max-Level Wilds & Standard Traits",
+        title: "Shinies, Breeders, Clean Stats",
         category: "wilds",
-        badge: "Wilds & Traits",
+        subtags: [],
+        images: [],
         desc: "Max-level wilds with verified standard game traits—no extra level fees.",
-        currency: "Digital Currency Only"
+        currency: "",
+        currencyIcon: true
       }
     ];
 
     let activeCategory = 'all';
+    let activeSub = 'all';
+
     const grid = document.getElementById('catalogGrid');
     const searchInput = document.getElementById('searchInput');
+    const subfilterBar = document.getElementById('subfilterBar');
+
+    function getValidImage(item) {
+      if (!Array.isArray(item.images) || !item.images.length) return '';
+      const first = (item.images[0] || '').trim();
+      if (!first || first === '-' || first.endsWith('/.png')) return '';
+      return first;
+    }
+
+    function renderSubfilters() {
+      const subs = SUBFILTERS[activeCategory];
+      if (!subs || !subs.length) {
+        subfilterBar.hidden = true;
+        subfilterBar.innerHTML = '';
+        return;
+      }
+
+      subfilterBar.hidden = false;
+      subfilterBar.innerHTML = `
+        <span class="subfilter-label">Filter type:</span>
+        <button type="button" class="subfilter-btn ${activeSub === 'all' ? 'active' : ''}" data-sub="all">All ${TAG_LABELS[activeCategory] || ''}</button>
+        ${subs.map(subKey => `
+          <button type="button" class="subfilter-btn ${activeSub === subKey ? 'active' : ''}" data-sub="${subKey}">
+            ${TAG_LABELS[subKey] || subKey}
+          </button>
+        `).join('')}
+      `;
+    }
+
+    function layoutMasonry() {
+      const rowHeight = 10;
+      const gap = 20;
+      const cards = Array.from(grid.querySelectorAll('.card'));
+
+      cards.forEach(card => {
+        card.style.gridRowEnd = 'auto';
+      });
+
+      const gridWidth = grid.getBoundingClientRect().width;
+      if (gridWidth <= 520) {
+        cards.forEach(card => {
+          card.style.gridRowEnd = 'span 1';
+        });
+        return;
+      }
+
+      cards.forEach(card => {
+        const cardHeight = card.getBoundingClientRect().height;
+        const span = Math.ceil((cardHeight + gap) / (rowHeight + gap));
+        card.style.gridRowEnd = `span ${span}`;
+      });
+    }
 
     function renderCatalog() {
+      renderSubfilters();
+
       const term = searchInput.value.toLowerCase().trim();
       const filtered = VAULT_ITEMS.filter(item => {
         const matchesCat = activeCategory === 'all' || item.category === activeCategory;
-        const matchesText = item.title.toLowerCase().includes(term) || item.desc.toLowerCase().includes(term);
-        return matchesCat && matchesText;
+        const itemSubs = Array.isArray(item.subtags) ? item.subtags : [];
+        const matchesSub = activeSub === 'all' || itemSubs.includes(activeSub);
+        const matchesText =
+          !term ||
+          item.title.toLowerCase().includes(term) ||
+          item.desc.toLowerCase().includes(term) ||
+          itemSubs.some(s => (TAG_LABELS[s] || s).toLowerCase().includes(term));
+
+        return matchesCat && matchesSub && matchesText;
       });
 
-      grid.innerHTML = filtered.map(item => `
-        <article class="card">
-          <div>
-            <div class="tag-row">
-              <span class="tag">${item.badge}</span>
-              <span class="tag">Digital Only</span>
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-catalog">No listings match that filter right now.</div>`;
+        layoutMasonry();
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const itemSubs = Array.isArray(item.subtags) ? item.subtags : [];
+        const extraBadges = Array.isArray(item.extraBadges) ? item.extraBadges : [];
+        const imgSrc = getValidImage(item);
+
+        const badgeList = [
+          TAG_LABELS[item.category] || item.category,
+          ...itemSubs.map(s => TAG_LABELS[s] || s),
+          ...extraBadges,
+          "Digital Only"
+        ];
+
+        const currencyHTML = item.currency
+          ? `<div class="currency-inline">
+               ${item.currencyIcon ? `<img src="assets/bushberry.png" alt="" class="currency-icon">` : ''}
+               <span>${item.currency}</span>
+             </div>`
+          : (item.currencyIcon ? `<img src="assets/bushberry.png" alt="" class="currency-icon">` : '');
+
+        return `
+          <article class="card">
+            <div class="card-body">
+              <div class="tag-row">
+                ${badgeList.map(label => `<span class="tag">${label}</span>`).join('')}
+              </div>
+              <h3>${item.title}</h3>
+              <p>${item.desc}</p>
+              ${imgSrc ? `<img src="${imgSrc}" alt="${item.title}" class="card-img">` : ''}
             </div>
-            <h3>${item.title}</h3>
-            <p>${item.desc}</p>
-          </div>
-          <div class="card-footer">
-            <span>${item.currency}</span>
-            <a href="contact.html?item=${encodeURIComponent(item.title)}" style="color:var(--pink-neon); font-weight:600;">Request →</a>
-          </div>
-        </article>
-      `).join('');
+            <div class="card-footer">
+              ${currencyHTML}
+              <a href="contact.html?item=${encodeURIComponent(item.title)}" class="card-request-link">Request →</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Recalculate masonry once images finish loading (or immediately if cached/none)
+      const imgs = Array.from(grid.querySelectorAll('img'));
+      if (imgs.length) {
+        Promise.all(imgs.map(img => img.complete
+          ? Promise.resolve()
+          : new Promise(res => {
+              img.addEventListener('load', res, { once: true });
+              img.addEventListener('error', res, { once: true });
+            })
+        )).then(layoutMasonry);
+      }
+      layoutMasonry();
     }
 
     document.getElementById('filterTabs').addEventListener('click', (e) => {
-      if (!e.target.classList.contains('filter-btn')) return;
-      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-      e.target.classList.add('active');
-      activeCategory = e.target.dataset.cat;
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCategory = btn.dataset.cat;
+      activeSub = 'all'; // Reset sub-filter whenever main tab changes
+      renderCatalog();
+    });
+
+    subfilterBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.subfilter-btn');
+      if (!btn) return;
+      activeSub = btn.dataset.sub;
       renderCatalog();
     });
 
     searchInput.addEventListener('input', renderCatalog);
+    window.addEventListener('resize', layoutMasonry);
+
     renderCatalog();
   </script>
 </body>
