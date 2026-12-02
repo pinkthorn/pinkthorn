@@ -87,7 +87,6 @@
         title: "Carcharodontosaurus Line",
         category: "dinos",
         badge: "Dinos & Lines",
-        image: "/assets/BarbieCarcharo.png",
         desc: "Mutated melee & health bloodline. Digital in-game delivery only.",
         currency: "Digital Currency Only"
       },
@@ -99,10 +98,9 @@
         currency: "Digital Currency Only"
       },
       {
-        title: "Desmodus Line",
+        title: "Desmodus & Cosmo Lines",
         category: "dinos",
         badge: "Dinos & Lines",
-                image: "/assets/strawscarydesmodus.png",
         desc: "Utility and combat-ready mutated lines bred for reliability.",
         currency: "Digital Currency Only"
       },
@@ -110,16 +108,7 @@
         title: "High-Tier Saddle & Gear BPs",
         category: "bps",
         badge: "Blueprints (BPs)",
-        image: "/assets/--.png",
         desc: "Ascendant & Mastercraft armor and saddle blueprints. Digital item transfer.",
-        currency: "Digital Currency Only"
-      },
-        {
-        title: "Tek Gear",
-        category: "bps",
-        badge: "Blueprints (BPs)",
-        image: "/assets/tekarmor.png",
-        desc: "tek armor hehe",
         currency: "Digital Currency Only"
       },
       {
@@ -144,17 +133,15 @@
       });
 
       grid.innerHTML = filtered.map(item => `
-<article class="card">
-          <div class="card-body">
-
+        <article class="card">
+          <div>
+            <div class="tag-row">
+              <span class="tag">${item.badge}</span>
+              <span class="tag">Digital Only</span>
+            </div>
             <h3>${item.title}</h3>
-                      ${item.image ? `<img src="${item.image}" alt="${item.title}" class="card-img" loading="lazy" />` : ''}
-
             <p>${item.desc}</p>
           </div>
-                      <div class="tag-row">
-              <span class="tag">${item.badge}</span>
-            </div>
           <div class="card-footer">
             <span>${item.currency}</span>
             <a href="contact.html?item=${encodeURIComponent(item.title)}" style="color:var(--pink-neon); font-weight:600;">Request →</a>
